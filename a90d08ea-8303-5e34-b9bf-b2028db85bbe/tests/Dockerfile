@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.12@sha256:93bfd3b68c109427185cd78b4779fc82b484b0b7618e36d0f104d4d801e66d25
 # Separate verifier image. The toolkit is installed from a hash-locked manifest in a build stage
 # that cross-installs wheels for the target platform; the runtime stage copies the result.
-FROM --platform=$BUILDPLATFORM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS toolkit
+FROM --platform=$BUILDPLATFORM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS toolkit
 ARG TARGETOS
 ARG TARGETARCH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -17,12 +17,12 @@ RUN case "${TARGETOS}/${TARGETARCH}" in \
       --platform="manylinux2014_${machine}" --platform=any \
       --target=/opt/rewardkit --requirement=/build/requirements.lock
 
-FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS verifier
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS verifier
 LABEL org.opencontainers.image.source="https://github.com/EtharaLabs/mirage" \
       org.opencontainers.image.revision="harbor-rewardkit==0.2.4" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      org.opencontainers.image.base.name="docker.io/library/python:3.12-slim-bookworm" \
-      org.opencontainers.image.base.digest="sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+      org.opencontainers.image.base.name="docker.io/library/python:3.12-slim-trixie" \
+      org.opencontainers.image.base.digest="sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY --from=toolkit /opt/rewardkit /opt/rewardkit
 ENV PYTHONPATH=/opt/rewardkit \

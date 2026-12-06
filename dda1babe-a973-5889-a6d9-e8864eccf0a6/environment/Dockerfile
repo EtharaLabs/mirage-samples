@@ -2,13 +2,13 @@
 # The repository the agent reads, at the sole parent of the fix commits. The checkout is fetched
 # and sanitized on the build platform, then given one root commit with a fixed synthetic identity
 # so the delivered tree carries no upstream history; the runtime stage copies it in one layer.
-FROM --platform=$BUILDPLATFORM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS checkout
+FROM --platform=$BUILDPLATFORM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS checkout
 ARG TARGETOS
 ARG TARGETARCH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY sanitize.py /opt/hg/sanitize.py
 RUN apt-get update -q \
- && apt-get install -q -y --no-install-recommends ca-certificates=20250419~deb12u2 git=1:2.39.5-0+deb12u3 \
+ && apt-get install -q -y --no-install-recommends ca-certificates=20250419+deb13u1 git=1:2.47.3-0+deb13u1 \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /src/pola-rs__polars
 RUN git init -q . \
@@ -23,15 +23,15 @@ RUN git init -q . \
  && rm -f .git/COMMIT_EDITMSG .git/description \
  && rm -rf .git/hooks .git/logs .git/info .git/branches
 
-FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS runtime
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 LABEL org.opencontainers.image.source="https://github.com/pola-rs/polars.git" \
       org.opencontainers.image.revision="5eaa75417658a55b0f248d2bedd6fe919d64feae" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.base.name="docker.io/library/python:3.12-slim-bookworm" \
-      org.opencontainers.image.base.digest="sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+      org.opencontainers.image.base.name="docker.io/library/python:3.12-slim-trixie" \
+      org.opencontainers.image.base.digest="sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update -q \
- && apt-get install -q -y --no-install-recommends git=1:2.39.5-0+deb12u3 \
+ && apt-get install -q -y --no-install-recommends git=1:2.47.3-0+deb13u1 \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --gid 1000 agent \
  && useradd --uid 1000 --gid 1000 --create-home --home-dir /home/agent --shell /bin/bash agent \
