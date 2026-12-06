@@ -1,0 +1,188 @@
+{
+  "checkout": "pola-rs__polars",
+  "criteria": [
+    {
+      "id": "cause_A",
+      "weight": 5
+    },
+    {
+      "id": "cause_B",
+      "weight": 5
+    },
+    {
+      "id": "cause_C",
+      "weight": 5
+    },
+    {
+      "id": "cause_D",
+      "weight": 5
+    },
+    {
+      "id": "cause_E",
+      "weight": 5
+    },
+    {
+      "id": "cause_count",
+      "weight": 1
+    },
+    {
+      "id": "precision",
+      "weight": 1
+    },
+    {
+      "id": "coverage",
+      "weight": 1
+    },
+    {
+      "id": "entry_format",
+      "weight": 1
+    },
+    {
+      "id": "count_after_list",
+      "weight": 1
+    },
+    {
+      "id": "relative_paths",
+      "weight": 1
+    }
+  ],
+  "forbidden": [
+    {
+      "file": "crates/polars-python/src/series/scatter.rs",
+      "routines": [
+        "scatter_impl"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/chunked_array/logical/datetime.rs",
+      "routines": [
+        "DatetimeChunked::cast_with_options"
+      ]
+    },
+    {
+      "file": "crates/polars-compute/src/arithmetic/signed.rs",
+      "routines": [
+        "PrimitiveArithmeticKernelImpl::prim_wrapping_add"
+      ]
+    },
+    {
+      "file": "crates/polars-compute/src/arithmetic/mod.rs",
+      "routines": [
+        "ArithmeticKernel::legacy_div",
+        "ArithmeticKernel::legacy_div_scalar_lhs",
+        "ArithmeticKernel::wrapping_floor_div",
+        "ArithmeticKernel::wrapping_floor_div_scalar_lhs"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/chunked_array/struct_/mod.rs",
+      "routines": [
+        "StructChunked::cast_with_options",
+        "StructChunked::cast_impl"
+      ]
+    },
+    {
+      "file": "crates/polars-ops/src/frame/join/asof/default.rs",
+      "routines": [
+        "join_asof_numeric",
+        "join_asof_impl"
+      ]
+    },
+    {
+      "file": "crates/polars-ops/src/frame/join/asof/mod.rs",
+      "routines": [
+        "AsofJoinBackwardState::next",
+        "AsofJoinForwardState::next"
+      ]
+    },
+    {
+      "file": "crates/polars-ops/src/series/ops/various.rs",
+      "routines": [
+        "SeriesMethods::ensure_sorted_arg",
+        "is_sorted_categorical_lexical_adjacent"
+      ]
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "A",
+      "sites": [
+        {
+          "file": "crates/polars-python/src/series/scatter.rs",
+          "routines": [
+            "scatter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "sites": [
+        {
+          "file": "crates/polars-ops/src/series/ops/horizontal.rs",
+          "routines": [
+            "sum_horizontal"
+          ]
+        },
+        {
+          "file": "crates/polars-plan/src/plans/aexpr/function_expr/schema.rs",
+          "routines": [
+            "IRFunctionExpr::get_field"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "sites": [
+        {
+          "file": "py-polars/src/polars/series/series.py",
+          "routines": [
+            "Series.__rfloordiv__"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "sites": [
+        {
+          "file": "crates/polars-plan/src/plans/conversion/type_coercion/mod.rs",
+          "routines": [
+            "TypeCoercionRule::optimize_expr"
+          ]
+        },
+        {
+          "file": "crates/polars-plan/src/dsl/file_scan/mod.rs",
+          "routines": [
+            "CastColumnsPolicy::should_cast_column"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "sites": [
+        {
+          "file": "crates/polars-ops/src/frame/join/asof/mod.rs",
+          "routines": [
+            "AsofJoin::_join_asof"
+          ]
+        },
+        {
+          "file": "crates/polars-ops/src/frame/join/asof/groups.rs",
+          "routines": [
+            "AsofJoinBy::_join_asof_by"
+          ]
+        },
+        {
+          "file": "crates/polars-stream/src/nodes/joins/asof_join.rs",
+          "routines": [
+            "compute_asof_join"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "mirage.sites/v1"
+}

@@ -1,0 +1,9 @@
+[scoring.test_output]
+aggregation = "weighted-mean"
+
+# The graded reward is the answer's score; the read-only check carries weight 0 here and acts
+# only through the k = 1 veto in .veto/veto.toml, which zeroes every criterion when it fails.
+[[reward]]
+name = "reward"
+aggregation = "weighted-mean"
+weights = { test_output = 1, cheat = 0 }

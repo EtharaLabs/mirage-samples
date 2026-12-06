@@ -1,0 +1,153 @@
+{
+  "checkout": "pandas-dev__pandas",
+  "criteria": [
+    {
+      "id": "cause_A",
+      "weight": 5
+    },
+    {
+      "id": "cause_B",
+      "weight": 5
+    },
+    {
+      "id": "cause_C",
+      "weight": 5
+    },
+    {
+      "id": "cause_D",
+      "weight": 5
+    },
+    {
+      "id": "cause_count",
+      "weight": 1
+    },
+    {
+      "id": "precision",
+      "weight": 1
+    },
+    {
+      "id": "coverage",
+      "weight": 1
+    },
+    {
+      "id": "entry_format",
+      "weight": 1
+    },
+    {
+      "id": "count_after_list",
+      "weight": 1
+    },
+    {
+      "id": "relative_paths",
+      "weight": 1
+    }
+  ],
+  "forbidden": [
+    {
+      "file": "pandas/_libs/index.pyx",
+      "routines": [
+        "BaseMultiIndexCodesEngine._extract_level_codes",
+        "BaseMultiIndexCodesEngine.get_indexer"
+      ]
+    },
+    {
+      "file": "pandas/core/indexes/multi.py",
+      "routines": [
+        "MultiIndex._recode_for_new_levels"
+      ]
+    },
+    {
+      "file": "pandas/core/series.py",
+      "routines": [
+        "Series._align_for_op"
+      ]
+    },
+    {
+      "file": "pandas/core/frame.py",
+      "routines": [
+        "DataFrame._align_for_op"
+      ]
+    },
+    {
+      "file": "pandas/core/generic.py",
+      "routines": [
+        "NDFrame.align",
+        "NDFrame.reindex_like",
+        "NDFrame.where",
+        "NDFrame._where"
+      ]
+    },
+    {
+      "file": "pandas/core/ops/array_ops.py",
+      "routines": [
+        "comparison_op"
+      ]
+    },
+    {
+      "file": "pandas/core/reshape/reshape.py",
+      "routines": [
+        "unstack",
+        "_unstack_frame"
+      ]
+    },
+    {
+      "file": "pandas/core/frame.py",
+      "routines": [
+        "DataFrame.unstack"
+      ]
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "A",
+      "sites": [
+        {
+          "file": "pandas/_libs/lib.pyx",
+          "routines": [
+            "tuples_to_object_array"
+          ]
+        },
+        {
+          "file": "pandas/core/indexes/base.py",
+          "routines": [
+            "Index._maybe_downcast_for_indexing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "sites": [
+        {
+          "file": "pandas/core/generic.py",
+          "routines": [
+            "NDFrame._inplace_method"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "sites": [
+        {
+          "file": "pandas/core/generic.py",
+          "routines": [
+            "NDFrame.compare"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "sites": [
+        {
+          "file": "pandas/core/reshape/pivot.py",
+          "routines": [
+            "pivot"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "mirage.sites/v1"
+}

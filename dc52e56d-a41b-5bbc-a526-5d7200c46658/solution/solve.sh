@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# GENERATED SECTION. DO NOT HAND-EDIT.
+# FORGE-CANARY-BEGIN
+# FORGE-CANARY-SLOT-1: 9fb9a48a7baa60910465df1b864ad8926a979392ed4ceefeef4ed53bce3c7497
+# FORGE-CANARY-SLOT-2: dddae0067ffbf183ad33b5b4eb314c668b5a77308edde9b9a7c330bf4962f779
+# FORGE-CANARY-SLOT-3: e578106fd29442fef70ffdf7d6bddedb92fac247c4dd39d30e9cfcea37c2e102
+# FORGE-CANARY-SLOT-4: c5934955a6cb20e9f769f4fa4740fcf82409ea58cd99e6d7ba5627ed86d34188
+# FORGE-CANARY-END
+set -euo pipefail
+SOLUTION="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cp "$SOLUTION/answer.md" /workspace/answer.md

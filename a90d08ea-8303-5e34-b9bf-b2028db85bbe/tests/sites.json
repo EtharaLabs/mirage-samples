@@ -1,0 +1,131 @@
+{
+  "checkout": "pola-rs__polars",
+  "criteria": [
+    {
+      "id": "cause_A",
+      "weight": 5
+    },
+    {
+      "id": "cause_B",
+      "weight": 5
+    },
+    {
+      "id": "cause_C",
+      "weight": 5
+    },
+    {
+      "id": "cause_D",
+      "weight": 5
+    },
+    {
+      "id": "cause_count",
+      "weight": 1
+    },
+    {
+      "id": "precision",
+      "weight": 1
+    },
+    {
+      "id": "coverage",
+      "weight": 1
+    },
+    {
+      "id": "entry_format",
+      "weight": 1
+    },
+    {
+      "id": "count_after_list",
+      "weight": 1
+    },
+    {
+      "id": "relative_paths",
+      "weight": 1
+    }
+  ],
+  "forbidden": [
+    {
+      "file": "crates/polars-ops/src/series/ops/is_in/mod.rs",
+      "routines": [
+        "is_in",
+        "IsInHaystack::probe"
+      ]
+    },
+    {
+      "file": "crates/polars-expr/src/dispatch/boolean.rs",
+      "routines": [
+        "is_null",
+        "is_in",
+        "is_in_prepared",
+        "not"
+      ]
+    },
+    {
+      "file": "crates/polars-expr/src/expressions/ternary.rs",
+      "routines": [
+        "TernaryExpr::evaluate_impl"
+      ]
+    },
+    {
+      "file": "crates/polars-ops/src/frame/join/iejoin/mod.rs",
+      "routines": [
+        "iejoin",
+        "iejoin_par",
+        "ie_join_impl_t"
+      ]
+    },
+    {
+      "file": "crates/polars-plan/src/plans/optimizer/mod.rs",
+      "routines": [
+        "optimize"
+      ]
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "A",
+      "sites": [
+        {
+          "file": "crates/polars-plan/src/plans/aexpr/filter_constraint.rs",
+          "routines": [
+            "classify_negation",
+            "ColumnConstraints::resolve_deferred"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "sites": [
+        {
+          "file": "crates/polars-plan/src/plans/optimizer/simplify_ordering/expr.rs",
+          "routines": [
+            "ExprOrderSimplifier::rec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "sites": [
+        {
+          "file": "crates/polars-plan/src/plans/optimizer/projection_pushdown/mod.rs",
+          "routines": [
+            "ProjectionPushdownVisitor::pushdown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "sites": [
+        {
+          "file": "crates/polars-sql/src/context.rs",
+          "routines": [
+            "SQLContext::process_query"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "mirage.sites/v1"
+}

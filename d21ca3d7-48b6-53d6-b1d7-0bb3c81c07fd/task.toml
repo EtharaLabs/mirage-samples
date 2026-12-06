@@ -1,0 +1,76 @@
+schema_version = "1.4"
+reward_type = "bounded_continuous"
+
+artifacts = [
+    "/workspace/answer.md",
+    "/logs/agent/trajectory.json",
+    { source = "/logs/agent/sessions", destination = "agent-sessions" },
+    "/logs/artifacts/agent.patch",
+]
+
+[task]
+name = "mirage/pandas-silent-results-cluster-r2"
+version = "2.0.0"
+description = "Read-only issue localization in pandas at a commit where 4 independent defects make the reported operations return quietly wrong results; name how many root causes there are, the deciding routine and file of each, and why each harmless variant behaves."
+authors = [{ name = "krishnansh.vyas", email = "krishnansh.vyas@ethara.ai" }]
+keywords = ["python", "cython", "issue_localization", "pandas", "multiindex", "groupby", "copy-on-write", "multi-cause", "read-only"]
+
+[metadata]
+instance_id = "pandas-silent-results-cluster"
+repo = "pandas-dev/pandas"
+base_commit = "03e5d938adbd3ec9314c326b002170b73bde2c9f"
+language = "python"
+family = "issue_localization"
+category = "software-engineering"
+null_floor = 0.0
+discrimination_weight = 0.5
+platforms = ["linux/amd64", "linux/arm64"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+user = "1001:1001"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+gpus = 0
+
+[[verifier.collect]]
+command = "p=/logs/artifacts/agent.patch\nrm -f \"$p\"\nt=$(mktemp -d) || { echo \"collect could not make a scratch directory\" > \"$p\"; exit 0; }\n/usr/bin/git init -q \"$t/r\" > /dev/null 2>&1\nexport GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_NO_REPLACE_OBJECTS=1 GIT_DIR=\"$t/r/.git\" GIT_WORK_TREE=/workspace/pandas-dev__pandas GIT_INDEX_FILE=\"$t/index\"\ntree=$(/usr/bin/git add -A > /dev/null 2>&1 && /usr/bin/git write-tree 2> /dev/null)\nif [ \"$tree\" = \"145cadbe20c1fb6cc5934f3df32e8a7bab514826\" ]; then : > \"$p\"; else { echo \"checkout tree ${tree:-unreadable} differs from base tree 145cadbe20c1fb6cc5934f3df32e8a7bab514826\"; /usr/bin/git ls-files -s 2> /dev/null; } > \"$p\"; fi\nrm -rf \"$t\"\n"
+
+[agent]
+timeout_sec = 3600.0
+user = "1000:1000"
+network_mode = "no-network"
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 3600
+cpus = 2
+memory_mb = 4096
+storage_mb = 20480
+gpus = 0
+os = "linux"
+workdir = "/workspace"
+
+[upstream_provenance]
+origin = "derived"
+provenance_date = "2026-11-04"
+source_kind = "public_repository"
+upstream_benchmark = "pandas PRs #70963 (b2c790724d99), #71031 (b21d122365e9), #71227 (808b0672c089) and #71098 (073f8e3c85f4), for issues #47607, #40366 and #59106 (#71098 links no issue)"
+license = "BSD-3-Clause"
+modifications = [
+    "checkout pinned at 03e5d938adbd, the sole parent of ee4989f150f8 (PR #71033) and a main-branch commit from before all four fixes, so all four defects are live",
+    "comments and docstrings stripped from the sources, test files removed, and version history replaced by one root commit with a synthetic identity at the base commit time",
+]
+
+[upstream_provenance.source]
+canonical_repo = "https://github.com/pandas-dev/pandas"
+fork_ancestry_digest = "sha256:4902f17f4c734a9219aee7477c4563c62d0f63a10e1a69ed62dc1501b8087600"
+base_commit = "03e5d938adbd3ec9314c326b002170b73bde2c9f"
+event_timestamp = "2021-03-11T06:04:43Z"  # issue_creation: pandas-dev/pandas#40366, the earliest issue this task cites

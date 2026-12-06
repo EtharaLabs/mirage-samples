@@ -1,0 +1,177 @@
+{
+  "checkout": "pola-rs__polars",
+  "criteria": [
+    {
+      "id": "cause_A",
+      "weight": 5
+    },
+    {
+      "id": "cause_B",
+      "weight": 5
+    },
+    {
+      "id": "cause_C",
+      "weight": 5
+    },
+    {
+      "id": "cause_D",
+      "weight": 5
+    },
+    {
+      "id": "cause_E",
+      "weight": 5
+    },
+    {
+      "id": "cause_count",
+      "weight": 1
+    },
+    {
+      "id": "precision",
+      "weight": 1
+    },
+    {
+      "id": "coverage",
+      "weight": 1
+    },
+    {
+      "id": "entry_format",
+      "weight": 1
+    },
+    {
+      "id": "count_after_list",
+      "weight": 1
+    },
+    {
+      "id": "relative_paths",
+      "weight": 1
+    }
+  ],
+  "forbidden": [
+    {
+      "file": "crates/polars-core/src/chunked_array/ops/aggregate/mod.rs",
+      "routines": [
+        "ChunkAgg::max",
+        "ChunkAgg::min"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/chunked_array/mod.rs",
+      "routines": [
+        "ChunkedArray::first_non_null",
+        "ChunkedArray::last_non_null"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/chunked_array/ops/unique/mod.rs",
+      "routines": [
+        "ChunkUnique::n_unique",
+        "ChunkUnique::unique"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/chunked_array/ops/sort/mod.rs",
+      "routines": [
+        "sort_with_fast_path"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/frame/group_by/into_groups.rs",
+      "routines": [
+        "IntoGroupsType::group_tuples",
+        "ChunkedArray::create_groups_from_sorted"
+      ]
+    },
+    {
+      "file": "crates/polars-arrow/src/legacy/kernels/sort_partition.rs",
+      "routines": [
+        "partition_to_groups"
+      ]
+    },
+    {
+      "file": "crates/polars-core/src/chunked_array/ops/append.rs",
+      "routines": [
+        "update_sorted_flag_before_append",
+        "unit_or_sorted_flag"
+      ]
+    },
+    {
+      "file": "crates/polars-compute/src/gather/mod.rs",
+      "routines": [
+        "take_unchecked"
+      ]
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "A",
+      "sites": [
+        {
+          "file": "crates/polars-core/src/chunked_array/ops/gather.rs",
+          "routines": [
+            "_update_gather_sorted_flag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "sites": [
+        {
+          "file": "crates/polars-core/src/frame/group_by/aggregations/dispatch.rs",
+          "routines": [
+            "Series::agg_first",
+            "Series::agg_first_non_null",
+            "Series::agg_last_non_null"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "sites": [
+        {
+          "file": "crates/polars-core/src/frame/group_by/position.rs",
+          "routines": [
+            "GroupsType::is_sorted_by_first_idx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "sites": [
+        {
+          "file": "crates/polars-core/src/frame/column/mod.rs",
+          "routines": [
+            "Column::agg_with_scalar_identity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "sites": [
+        {
+          "file": "crates/polars-arrow/src/legacy/kernels/sorted_join/inner.rs",
+          "routines": [
+            "join"
+          ]
+        },
+        {
+          "file": "crates/polars-arrow/src/legacy/kernels/sorted_join/left.rs",
+          "routines": [
+            "join"
+          ]
+        },
+        {
+          "file": "crates/polars-ops/src/frame/join/hash_join/sort_merge.rs",
+          "routines": [
+            "_sort_or_hash_inner",
+            "sort_or_hash_left"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "mirage.sites/v1"
+}

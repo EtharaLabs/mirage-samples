@@ -1,0 +1,12 @@
+*
+!requirements.lock
+!test.sh
+!test_output.py
+!cheat.py
+!sites.json
+!reward.toml
+!cheat-checks.json
+!.veto
+!.veto/veto.toml
+!.ctrf
+!.ctrf/ctrf.py

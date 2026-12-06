@@ -1,0 +1,76 @@
+schema_version = "1.4"
+reward_type = "bounded_continuous"
+
+artifacts = [
+    "/workspace/answer.md",
+    "/logs/agent/trajectory.json",
+    { source = "/logs/agent/sessions", destination = "agent-sessions" },
+    "/logs/artifacts/agent.patch",
+]
+
+[task]
+name = "mirage/polars-sortedness-cluster-r2"
+version = "2.0.0"
+description = "Read-only issue localization in polars at a commit where 5 independent defects make the reported operations return quietly wrong results; name how many root causes there are, the deciding routine and file of each, and why each harmless variant behaves."
+authors = [{ name = "krishnansh.vyas", email = "krishnansh.vyas@ethara.ai" }]
+keywords = ["rust", "python", "issue_localization", "polars", "sorted-flag", "multi-cause", "read-only"]
+
+[metadata]
+instance_id = "polars-sortedness-cluster"
+repo = "pola-rs/polars"
+base_commit = "3a8b583f8b341fe25dd1f4c31487ca3b1da73126"
+language = "rust"
+family = "issue_localization"
+category = "software-engineering"
+null_floor = 0.0
+discrimination_weight = 0.5
+platforms = ["linux/amd64", "linux/arm64"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+user = "1001:1001"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+gpus = 0
+
+[[verifier.collect]]
+command = "p=/logs/artifacts/agent.patch\nrm -f \"$p\"\nt=$(mktemp -d) || { echo \"collect could not make a scratch directory\" > \"$p\"; exit 0; }\n/usr/bin/git init -q \"$t/r\" > /dev/null 2>&1\nexport GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_NO_REPLACE_OBJECTS=1 GIT_DIR=\"$t/r/.git\" GIT_WORK_TREE=/workspace/pola-rs__polars GIT_INDEX_FILE=\"$t/index\"\ntree=$(/usr/bin/git add -A > /dev/null 2>&1 && /usr/bin/git write-tree 2> /dev/null)\nif [ \"$tree\" = \"bb4699f17370f2e1cda68dc9ea6273b67507b18c\" ]; then : > \"$p\"; else { echo \"checkout tree ${tree:-unreadable} differs from base tree bb4699f17370f2e1cda68dc9ea6273b67507b18c\"; /usr/bin/git ls-files -s 2> /dev/null; } > \"$p\"; fi\nrm -rf \"$t\"\n"
+
+[agent]
+timeout_sec = 5400.0
+user = "1000:1000"
+network_mode = "no-network"
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 3600
+cpus = 2
+memory_mb = 4096
+storage_mb = 20480
+gpus = 0
+os = "linux"
+workdir = "/workspace"
+
+[upstream_provenance]
+origin = "derived"
+provenance_date = "2026-11-03"
+source_kind = "public_repository"
+upstream_benchmark = "polars PRs #30427 (9cfb74722853), #30431 (ad25ea47fcd3), #30439 (4cf4fa120d48) , #30461 (22c1bb73b192) and #30434 (e1849960ac), for issues #30426, #30428, #30432, #30326 and #30076"
+license = "MIT"
+modifications = [
+    "checkout pinned at the sole parent of 9cfb74722853 (PR #30427), the earliest of the five fixes, so all five defects are live",
+    "comments and docstrings stripped from the sources, test files removed, and version history replaced by one root commit with a synthetic identity at the base commit time",
+]
+
+[upstream_provenance.source]
+canonical_repo = "https://github.com/pola-rs/polars"
+fork_ancestry_digest = "sha256:44d471193098c7db9826d9e5e70d55db3d9f140cedbb7dc659c9f98a57376c30"
+base_commit = "3a8b583f8b341fe25dd1f4c31487ca3b1da73126"
+event_timestamp = "2026-10-20T00:58:40Z"  # issue_creation: pola-rs/polars#30076, the earliest issue this task cites

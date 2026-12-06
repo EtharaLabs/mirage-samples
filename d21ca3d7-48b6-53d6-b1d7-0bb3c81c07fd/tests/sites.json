@@ -1,0 +1,146 @@
+{
+  "checkout": "pandas-dev__pandas",
+  "criteria": [
+    {
+      "id": "cause_A",
+      "weight": 5
+    },
+    {
+      "id": "cause_B",
+      "weight": 5
+    },
+    {
+      "id": "cause_C",
+      "weight": 5
+    },
+    {
+      "id": "cause_D",
+      "weight": 5
+    },
+    {
+      "id": "cause_count",
+      "weight": 1
+    },
+    {
+      "id": "precision",
+      "weight": 1
+    },
+    {
+      "id": "coverage",
+      "weight": 1
+    },
+    {
+      "id": "entry_format",
+      "weight": 1
+    },
+    {
+      "id": "count_after_list",
+      "weight": 1
+    },
+    {
+      "id": "relative_paths",
+      "weight": 1
+    }
+  ],
+  "forbidden": [
+    {
+      "file": "pandas/core/arrays/categorical.py",
+      "routines": [
+        "Categorical.argsort",
+        "Categorical.sort_values"
+      ]
+    },
+    {
+      "file": "pandas/_libs/index.pyx",
+      "routines": [
+        "BaseMultiIndexCodesEngine.get_loc"
+      ]
+    },
+    {
+      "file": "pandas/core/indexes/multi.py",
+      "routines": [
+        "MultiIndex.get_loc",
+        "MultiIndex.isin"
+      ]
+    },
+    {
+      "file": "pandas/core/generic.py",
+      "routines": [
+        "NDFrame.xs"
+      ]
+    },
+    {
+      "file": "pandas/core/arrays/masked.py",
+      "routines": [
+        "BaseMaskedArray._arith_method"
+      ]
+    },
+    {
+      "file": "pandas/core/internals/managers.py",
+      "routines": [
+        "BlockManager.column_setitem",
+        "BaseBlockManager._has_no_reference"
+      ]
+    },
+    {
+      "file": "pandas/core/indexing.py",
+      "routines": [
+        "_iLocIndexer._setitem_with_indexer"
+      ]
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "A",
+      "sites": [
+        {
+          "file": "pandas/core/indexes/multi.py",
+          "routines": [
+            "MultiIndex.is_monotonic_increasing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "sites": [
+        {
+          "file": "pandas/core/reshape/reshape.py",
+          "routines": [
+            "stack_v3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "sites": [
+        {
+          "file": "pandas/_libs/groupby.pyx",
+          "routines": [
+            "group_min_max",
+            "group_cummin_max"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "sites": [
+        {
+          "file": "pandas/core/frame.py",
+          "routines": [
+            "DataFrame._set_item"
+          ]
+        },
+        {
+          "file": "pandas/core/internals/managers.py",
+          "routines": [
+            "BlockManager.iset"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "mirage.sites/v1"
+}

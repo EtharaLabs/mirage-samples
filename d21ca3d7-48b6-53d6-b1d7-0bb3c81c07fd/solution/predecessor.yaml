@@ -1,0 +1,6 @@
+schema: trinity.predecessor/v1
+lineage_id: 00e686b1-9a02-5c13-9c3a-fa5824129971
+predecessor_uuid: 00e686b1-9a02-5c13-9c3a-fa5824129971
+predecessor_digest: d60b2ee81f9e2a13e16decd2ca5161b3e0f17695570687a67cb19378086ade0e
+predecessor_relation: retained
+attempt: 2

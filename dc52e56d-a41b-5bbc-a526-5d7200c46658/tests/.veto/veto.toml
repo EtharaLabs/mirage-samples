@@ -1,0 +1,4 @@
+[[veto]]
+name = "red_line"
+k = 1
+groups = [["modified_code_penalty"]]
