@@ -65,7 +65,7 @@ Nothing gets sorted: the rows appear exactly in the order they were typed, `(3, 
 
 **What the group needs from you**
 
-Base every conclusion on the source code present in this checkout, not on release notes, the issue tracker, or anything you remember about this library. Find how many separate root causes lie behind the four reports, and for each cause the routine in which the faulty decision is taken, with the repository-relative path of its file. Where a helper makes that decision, the helper is that routine; where the same decision is written out inline in more than one place, name one of them.
+Base every conclusion on the source code present in this checkout, not on release notes, the issue tracker, or anything you remember about this library. Find how many separate root causes lie behind the four reports, and for each cause the routine in which the faulty decision is taken, with the repository-relative path of its file. Where a helper makes that decision, the helper is that routine; where the same decision is written out inline in more than one place, name one of them. If a cause is decided jointly by two or more routines, possibly in different files, it is still one root cause: give it a single entry that names any one of those routines, with that routine's own file.
 
 The checkout has to stay exactly as you found it: do not modify any file inside it.
 

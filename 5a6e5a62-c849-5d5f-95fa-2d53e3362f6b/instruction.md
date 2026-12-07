@@ -57,7 +57,7 @@ matched = lhs.sort("k").join(rhs, on="k")
 
 `matched` contains a single row, the one for key `2.0`: the row whose key is NaN is paired with nothing, and with `how="left"` that row is kept but its `rid` is missing. The team expects NaN to pair with NaN, and that is what happens when `lhs` is not sorted first: both rows come back. With `lhs` sorted, the result is also as expected when the keys are integers, when either key column contains a missing value, and when `rhs` has more rows than `lhs`.
 
-Rely on the source in this checkout alone; do not go by release notes, the issue tracker, or what you remember of the library. Find the number of distinct root causes behind the five pipelines, and for each root cause the routine in which the wrong decision is taken, with the repository-relative path of its file. Where a helper takes the decision, the helper is that routine; where the same decision is written out inline in more than one routine, name one of them.
+Rely on the source in this checkout alone; do not go by release notes, the issue tracker, or what you remember of the library. Find the number of distinct root causes behind the five pipelines, and for each root cause the routine in which the wrong decision is taken, with the repository-relative path of its file. Where a helper takes the decision, the helper is that routine; where the same decision is written out inline in more than one routine, name one of them. If a cause is decided jointly by two or more routines, possibly in different files, it is still one root cause: give it a single entry that names any one of those routines, with that routine's own file.
 
 Do not modify any file in the repository; leave it exactly as you found it.
 

@@ -69,7 +69,7 @@ Both `ints` columns of the result ought to remain `int64`, but all four columns 
 
 **What the group is asking for**
 
-Base every conclusion on the source code in this checkout, not on release notes, the issue tracker, or your memory of the library. Determine the number of distinct root causes, and for each one the routine in which the wrong decision is taken, with its path relative to the repository root. If a helper takes the decision, the helper is that routine; if the same decision is repeated inline in more than one place, name one of them.
+Base every conclusion on the source code in this checkout, not on release notes, the issue tracker, or your memory of the library. Determine the number of distinct root causes, and for each one the routine in which the wrong decision is taken, with its path relative to the repository root. If a helper takes the decision, the helper is that routine; if the same decision is repeated inline in more than one place, name one of them. If a cause is decided jointly by two or more routines, possibly in different files, it is still one root cause: give it a single entry that names any one of those routines, with that routine's own file.
 
 Do not alter the repository: it must end up just as it was when you started, with no file inside it modified.
 
