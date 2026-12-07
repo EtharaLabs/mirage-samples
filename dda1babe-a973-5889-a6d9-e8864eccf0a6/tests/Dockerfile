@@ -27,7 +27,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY --from=toolkit /opt/rewardkit /opt/rewardkit
 ENV PYTHONPATH=/opt/rewardkit \
     PATH=/opt/rewardkit/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-RUN groupadd --gid 1001 verifier \
+RUN apt-get update -q \
+ && apt-get install -q -y --no-install-recommends libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --gid 1001 verifier \
  && useradd --uid 1001 --gid 1001 --no-create-home --shell /bin/bash verifier \
  && mkdir -p /logs/verifier /logs/artifacts /workspace /app /tests \
  && chown -R 1001:1001 /logs /workspace /app \

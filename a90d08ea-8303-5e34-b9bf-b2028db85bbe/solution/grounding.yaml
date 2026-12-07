@@ -2,12 +2,16 @@
 # solution/recompute.py derives solution/TRUTH.md, solution/answer.md, solution/solve.sh,
 # tests/sites.json, tests/cheat-checks.json and tests/test_output.py from this record.
 # Edit this file, never those outputs, then run recompute.py from the task directory.
-schema: mirage.grounding/v1
+schema: mirage.grounding/v2
 title: 'Four quietly wrong polars lazy queries traced to four independent root causes: the filter-constraint model, the order simplifier, projection pushdown on joins, and the SQL VALUES translation'
 checkout: pola-rs__polars
 base_commit: 5eaa75417658a55b0f248d2bedd6fe919d64feae
+upstream_repository: pola-rs/polars
 root_causes:
 - id: A
+  upstream:
+    pr: 30310
+    merge_commit: cc12c943627de323da8f586946f322807d8a5936
   sites:
   - file: crates/polars-plan/src/plans/aexpr/filter_constraint.rs
     routines:
@@ -42,6 +46,9 @@ root_causes:
        **Smallest repair.** In `classify_negation`, bind the flag (`IsIn { nulls_equal, .. }`) and record the haystack only when `nulls_equal` is false. In `resolve_deferred`, make the `Null` check use `drops_nulls()`, extended with `!self.disallowed.is_empty()`, and remove `has_value_constraint`. A negated membership with `nulls_equal` then no longer counts as a constraint that excludes missing values.
 
 - id: B
+  upstream:
+    pr: 30315
+    merge_commit: ffb83ddceada9fd27312c22529cab17642398929
   sites:
   - file: crates/polars-plan/src/plans/optimizer/simplify_ordering/expr.rs
     routines:
@@ -70,6 +77,9 @@ root_causes:
        **Smallest repair.** Chain the predicate into the nodes before the accumulated orders are read (`for node in nodes.into_iter().chain(predicate)`), so that `output_observable` includes the predicate's order, and drop both `ternary_mask_node` special cases.
 
 - id: C
+  upstream:
+    pr: 30525
+    merge_commit: efe925ae9d6965e607171ae6abfdbfeafb5a9cb7
   sites:
   - file: crates/polars-plan/src/plans/optimizer/projection_pushdown/mod.rs
     routines:
@@ -97,6 +107,9 @@ root_causes:
        **Smallest repair.** Add `matches!(options.options, JoinTypeOptionsIR::Equi { .. })` to the arm's condition, so that coalescing is turned on only for equi joins, where the right key equals the left key.
 
 - id: D
+  upstream:
+    pr: 30468
+    merge_commit: f1e093dae99cc8d6b580c7eab90192f2ee9e49b1
   sites:
   - file: crates/polars-sql/src/context.rs
     routines:
@@ -141,7 +154,7 @@ scoring:
   cause_weight: 5
   checks:
   - id: cause_count
-    weight: 1
+    weight: 5
   - id: precision
     weight: 1
   - id: coverage

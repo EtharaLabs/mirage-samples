@@ -32,6 +32,7 @@ LABEL org.opencontainers.image.source="https://github.com/pola-rs/polars.git" \
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update -q \
  && apt-get install -q -y --no-install-recommends git=1:2.47.3-0+deb13u1 \
+      libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --gid 1000 agent \
  && useradd --uid 1000 --gid 1000 --create-home --home-dir /home/agent --shell /bin/bash agent \

@@ -2,12 +2,16 @@
 # solution/recompute.py derives solution/TRUTH.md, solution/answer.md, solution/solve.sh,
 # tests/sites.json, tests/cheat-checks.json and tests/test_output.py from this record.
 # Edit this file, never those outputs, then run recompute.py from the task directory.
-schema: mirage.grounding/v1
+schema: mirage.grounding/v2
 title: Five silently wrong polars operations traced to five independent root causes
 checkout: pola-rs__polars
 base_commit: 5eaa75417658a55b0f248d2bedd6fe919d64feae
+upstream_repository: pola-rs/polars
 root_causes:
 - id: A
+  upstream:
+    pr: 30420
+    merge_commit: 621b9b7e47f0a750293a323978138e6c4ba2f0f8
   sites:
   - file: crates/polars-python/src/series/scatter.rs
     routines:
@@ -38,6 +42,9 @@ root_causes:
        **Smallest repair.** Cast the new values to the column's logical dtype before taking their physical representation whenever the column is temporal and the value's temporal dtype differs from it, as is already done for categorical, enum and decimal columns: `needs_logical_cast = is_categorical || logical_dtype.is_decimal() || (logical_dtype.is_temporal() && values.dtype().is_temporal() && values.dtype() != &logical_dtype)`, followed by `values.strict_cast(&logical_dtype)`.
 
 - id: B
+  upstream:
+    pr: 30433
+    merge_commit: a31c7ebaef779416af387357a4a0c4ea8b24309c
   sites:
   - file: crates/polars-ops/src/series/ops/horizontal.rs
     routines:
@@ -64,6 +71,9 @@ root_causes:
        **Smallest repair.** In `sum_horizontal`, compute the output dtype once as `sum_output_dtype(&dtypes_to_supertype(...)?)`, cast every column to it before adding, and use it for the null-column result; in the `SumHorizontal` schema arm, set `f.dtype = sum_output_dtype(&f.dtype)`.
 
 - id: C
+  upstream:
+    pr: 30452
+    merge_commit: 0260c77513f33df33469e129382637f3c6fda07d
   sites:
   - file: py-polars/src/polars/series/series.py
     routines:
@@ -85,6 +95,9 @@ root_causes:
        **Smallest repair.** Make `__rfloordiv__` floor-divide, for example by evaluating `(F.lit(other) // F.col(self.name)).alias(self.name)` over `self.to_frame()` (or returning `other // self` for a `Series`), and make `__rtruediv__` call `self._arithmetic(other, "div", "div_<>_rhs")` itself.
 
 - id: D
+  upstream:
+    pr: 29231
+    merge_commit: 0b47007ab65f0efd39ddc4d5abd5b2e44097a009
   sites:
   - file: crates/polars-plan/src/plans/conversion/type_coercion/mod.rs
     routines:
@@ -109,6 +122,9 @@ root_causes:
        **Smallest repair.** In the `AExpr::Cast` arm, build the policy with `extra_struct_fields: ExtraColumnsPolicy::Raise`, so a struct with fields the target lacks makes `should_cast_column` return an error and the strict cast is kept and raises.
 
 - id: E
+  upstream:
+    pr: 30554
+    merge_commit: ca27922c6afe85c10adf7a79e127bc8ae0b5cdd8
   sites:
   - file: crates/polars-ops/src/frame/join/asof/mod.rs
     routines:
@@ -174,7 +190,7 @@ scoring:
   cause_weight: 5
   checks:
   - id: cause_count
-    weight: 1
+    weight: 5
   - id: precision
     weight: 1
   - id: coverage

@@ -2,12 +2,16 @@
 # solution/recompute.py derives solution/TRUTH.md, solution/answer.md, solution/solve.sh,
 # tests/sites.json, tests/cheat-checks.json and tests/test_output.py from this record.
 # Edit this file, never those outputs, then run recompute.py from the task directory.
-schema: mirage.grounding/v1
+schema: mirage.grounding/v2
 title: 'Root-cause analysis: five polars pipelines, five independent faults around the sorted fast paths'
 checkout: pola-rs__polars
 base_commit: 3a8b583f8b341fe25dd1f4c31487ca3b1da73126
+upstream_repository: pola-rs/polars
 root_causes:
 - id: A
+  upstream:
+    pr: 30431
+    merge_commit: ad25ea47fcd321ecc83dd3830e353e1b0ad7f28a
   sites:
   - file: crates/polars-core/src/chunked_array/ops/gather.rs
     routines:
@@ -54,6 +58,9 @@ root_causes:
        **Smallest repair.** At the decision: when both inputs have missing entries, keep the combined marker only if the result's missing entries are all at its start or all at its end, and return `Not` otherwise.
 
 - id: B
+  upstream:
+    pr: 30427
+    merge_commit: 9cfb74722853ed580522fcabebdc7f9c847c7b91
   sites:
   - file: crates/polars-core/src/frame/group_by/aggregations/dispatch.rs
     routines:
@@ -91,6 +98,9 @@ root_causes:
        **Smallest repair.** In `agg_first`, `agg_first_non_null` and `agg_last_non_null`, copy the input's marker only when the result has no missing entries or they are all at one end.
 
 - id: C
+  upstream:
+    pr: 30439
+    merge_commit: 4cf4fa120d48e4aebb0174111e1cfaf010086ceb
   sites:
   - file: crates/polars-core/src/frame/group_by/position.rs
     routines:
@@ -131,6 +141,9 @@ root_causes:
        **Smallest repair.** Answer `true` for slice groups only when they do not overlap or are flagged monotonic (`!overlapping || monotonic`).
 
 - id: D
+  upstream:
+    pr: 30461
+    merge_commit: 22c1bb73b192664549f883d0ac4c7f5a7a673199
   sites:
   - file: crates/polars-core/src/frame/column/mod.rs
     routines:
@@ -158,6 +171,9 @@ root_causes:
        **Smallest repair.** After applying the validity, keep the marker only if the missing entries are all at one end, and set `IsSorted::Not` otherwise.
 
 - id: E
+  upstream:
+    pr: 30434
+    merge_commit: e1849960acc0373b99528c79a3a074e03795532e
   sites:
   - file: crates/polars-arrow/src/legacy/kernels/sorted_join/inner.rs
     routines:
@@ -223,7 +239,7 @@ scoring:
   cause_weight: 5
   checks:
   - id: cause_count
-    weight: 1
+    weight: 5
   - id: precision
     weight: 1
   - id: coverage

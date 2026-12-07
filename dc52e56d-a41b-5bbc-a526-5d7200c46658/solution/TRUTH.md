@@ -39,6 +39,13 @@ Ordered path through instruction.md. Each step names the action, the state it es
 - relative_paths
 - modified_code_penalty
 
+## Upstream fixes
+
+- cause A: pandas-dev/pandas#71020, merge commit c64d1448ef1ac5d614f7dd4714a397a937cee71d
+- cause B: pandas-dev/pandas#71324, merge commit 07b3c9382182734aa93b49cf4c7a7735261319ae
+- cause C: pandas-dev/pandas#71033, merge commit ee4989f150f88cb7ccd65e191a08931dd4b75974
+- cause D: pandas-dev/pandas#71087, merge commit 119e3fc415e30965d836837ac7724850cd6f42ee
+
 <!-- FORGE-CANARY-BEGIN -->
 <!-- FORGE-CANARY-SLOT-1: 9fb9a48a7baa60910465df1b864ad8926a979392ed4ceefeef4ed53bce3c7497 -->
 <!-- FORGE-CANARY-SLOT-2: dddae0067ffbf183ad33b5b4eb314c668b5a77308edde9b9a7c330bf4962f779 -->

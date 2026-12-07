@@ -11,7 +11,7 @@ artifacts = [
 [task]
 name = "mirage/polars-query-plan-cluster-r2"
 version = "2.0.0"
-description = "Read-only issue localization in polars at a commit where 4 independent defects make the reported operations return quietly wrong results; name how many root causes there are, the deciding routine and file of each, and why each harmless variant behaves."
+description = "Read-only issue localization in polars at a commit where 4 independent defects make the reported operations return quietly wrong results; name how many root causes there are and the deciding routine and file of each."
 authors = [{ name = "krishnansh.vyas", email = "krishnansh.vyas@ethara.ai" }]
 keywords = ["rust", "python", "issue_localization", "polars", "query-optimizer", "sql", "multi-cause", "read-only"]
 
@@ -66,7 +66,7 @@ upstream_benchmark = "polars PRs #30310 (cc12c943627d), #30315 (ffb83ddceada), #
 license = "MIT"
 modifications = [
     "checkout pinned at the sole parent of cc12c943627d (PR #30310), the earliest of the four fixes, so all four defects are live",
-    "comments and docstrings stripped from the sources, test files removed, and version history replaced by one root commit with a synthetic identity at the base commit time",
+    "comments and docstrings stripped from the sources, test code removed while the data fixtures under the test directories remain, and version history replaced by one root commit with a synthetic identity at the base commit time",
 ]
 
 [upstream_provenance.source]

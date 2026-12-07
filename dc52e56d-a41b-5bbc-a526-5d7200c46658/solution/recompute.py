@@ -1,9 +1,15 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pyyaml==6.0.3"]
+# ///
 """Regenerate this task's generated files from solution/grounding.yaml (FORGE Phase build item 10).
 
-Run from the task directory. One grounding record drives every output, so the truth, the oracle
-answer, the oracle script, and the checker fixtures cannot disagree:
+Run from the task directory, for example with `uv run solution/recompute.py`. One grounding record
+drives every output, so the truth, the oracle answer, the oracle script, and the checker fixtures
+cannot disagree:
 
-- solution/TRUTH.md: the golden trajectory, its rejected routes and its checker list
+- solution/TRUTH.md: the golden trajectory, its rejected routes, its checker list, and the
+  upstream fix that binds each root cause
 - solution/answer.md: the oracle answer the verifier scores
 - solution/solve.sh: the executable oracle that delivers that answer
 - tests/sites.json: the data the compiled criteria read
@@ -15,13 +21,16 @@ No model, network, clock, locale, or random source is read.
 
 import json
 import os
+import re
 from pathlib import Path
 
 import yaml
 
+PYYAML = "6.0.3"
 TASK = Path.cwd()
 GROUNDING = TASK / "solution" / "grounding.yaml"
 BANNER = "GENERATED SECTION. DO NOT HAND-EDIT."
+SHA = re.compile(r"[0-9a-f]{40}")
 
 # What each answer-format checker in tests/test_output.py requires, as one trajectory step.
 FORMAT_STEPS = {
@@ -42,6 +51,10 @@ import rewardkit as rk
 from rewardkit import criterion
 
 DATA = json.loads((Path(__file__).resolve().parent / "sites.json").read_text(encoding="utf-8"))
+IDS = [row["id"] for row in DATA["criteria"]]
+assert len(IDS) == len(set(IDS)) and all(
+    f"cause_{cause['id']}" in IDS for cause in DATA["root_causes"]
+), "tests/sites.json must name every root cause criterion exactly once"
 ANSWER = Path("/workspace/answer.md")
 ENTRY = re.compile(r"^(\\d+)[.)][ \\t]+(.*)$")
 COUNT = re.compile(r"^[ \\t]*root cause count:[ \\t]*(\\d+)[ \\t]*$", re.IGNORECASE | re.MULTILINE)
@@ -128,7 +141,7 @@ def _score():
             if cause["id"] not in credited and _hit(entry, cause["sites"]):
                 credited.append(cause["id"])
                 break
-    penalty += max(0, len(entries) - (total + 1))
+    penalty += max(0, len(entries) - total)
     kept = [cause["id"] for cause in causes if cause["id"] in credited]
     kept = kept[: max(0, len(kept) - penalty)]
     share = len(kept) / total
@@ -223,6 +236,14 @@ def truth(grounding):
         "",
         *(f"- {name}" for name in causes + checks + red),
         "",
+        "## Upstream fixes",
+        "",
+        *(
+            f"- cause {cause['id']}: {grounding['upstream_repository']}#{cause['upstream']['pr']}, "
+            f"merge commit {cause['upstream']['merge_commit']}"
+            for cause in grounding["root_causes"]
+        ),
+        "",
         "<!-- FORGE-CANARY-BEGIN -->",
         *(
             f"<!-- FORGE-CANARY-SLOT-{slot}: {token} -->"
@@ -289,12 +310,25 @@ def write(relative, text, mode=None):
         os.chmod(path, mode)
 
 
+def unbound_causes(grounding):
+    return [
+        cause["id"]
+        for cause in grounding["root_causes"]
+        if not isinstance(cause.get("upstream", {}).get("pr"), int)
+        or not SHA.fullmatch(str(cause.get("upstream", {}).get("merge_commit", "")))
+    ]
+
+
 def main():
+    if yaml.__version__ != PYYAML:
+        raise SystemExit(f"recompute.py needs pyyaml=={PYYAML}, found {yaml.__version__}")
     grounding = yaml.safe_load(GROUNDING.read_text(encoding="utf-8"))
-    if grounding.get("schema") != "mirage.grounding/v1":
-        raise SystemExit("solution/grounding.yaml is not mirage.grounding/v1")
+    if grounding.get("schema") != "mirage.grounding/v2":
+        raise SystemExit("solution/grounding.yaml is not mirage.grounding/v2")
     if grounding["scoring"]["checks"][0]["id"] != "cause_count" or unknown_format_checks(grounding):
         raise SystemExit("solution/grounding.yaml names a check this generator cannot compile")
+    if not grounding.get("upstream_repository") or unbound_causes(grounding):
+        raise SystemExit("solution/grounding.yaml binds no upstream fix for every root cause")
     write("solution/TRUTH.md", truth(grounding))
     write("solution/answer.md", answer(grounding))
     write("solution/solve.sh", solve(grounding), 0o755)

@@ -2,12 +2,16 @@
 # solution/recompute.py derives solution/TRUTH.md, solution/answer.md, solution/solve.sh,
 # tests/sites.json, tests/cheat-checks.json and tests/test_output.py from this record.
 # Edit this file, never those outputs, then run recompute.py from the task directory.
-schema: mirage.grounding/v1
+schema: mirage.grounding/v2
 title: 'Four independent root causes behind silently wrong rows and dtypes in pandas: tuple-key conversion and lookup, in-place arithmetic, frame comparison, and pivot'
 checkout: pandas-dev__pandas
 base_commit: 03e5d938adbd3ec9314c326b002170b73bde2c9f
+upstream_repository: pandas-dev/pandas
 root_causes:
 - id: A
+  upstream:
+    pr: 71020
+    merge_commit: c64d1448ef1ac5d614f7dd4714a397a937cee71d
   sites:
   - file: pandas/_libs/lib.pyx
     routines:
@@ -33,6 +37,9 @@ root_causes:
        **Smallest repair.** In `tuples_to_object_array`, raise `ValueError("All tuples must have the same length")` when a tuple's length differs from `k`. In `_maybe_downcast_for_indexing`, use the converted index only when `from_tuples` succeeds and its `nlevels` equals `self.nlevels`, and otherwise compare as a flat index, so keys of another length never match. Callers that build an index from mixed tuples (`Index.map`, the non-unique reindex) then fall back to a flat index on that `ValueError`.
 
 - id: B
+  upstream:
+    pr: 71324
+    merge_commit: 07b3c9382182734aa93b49cf4c7a7735261319ae
   sites:
   - file: pandas/core/generic.py
     routines:
@@ -54,6 +61,9 @@ root_causes:
        **Smallest repair.** In `_inplace_method`, when `other` is an `NDFrame` of the same dimension whose index differs from `self.index`, align `other` to `self` first (`other = self.align(other, join="left", axis=0)[1]`), so rows that only `other` has can never introduce missing values.
 
 - id: C
+  upstream:
+    pr: 71033
+    merge_commit: ee4989f150f88cb7ccd65e191a08931dd4b75974
   sites:
   - file: pandas/core/generic.py
     routines:
@@ -73,6 +83,9 @@ root_causes:
        **Smallest repair.** Drop the all-equal rows and columns first and only then mask: compute `rmask` and `cmask`, cut `self`, `other` and `mask` with them, and then apply `where(mask)` to what is left.
 
 - id: D
+  upstream:
+    pr: 71087
+    merge_commit: 119e3fc415e30965d836837ac7724850cd6f42ee
   sites:
   - file: pandas/core/reshape/pivot.py
     routines:
@@ -125,7 +138,7 @@ scoring:
   cause_weight: 5
   checks:
   - id: cause_count
-    weight: 1
+    weight: 5
   - id: precision
     weight: 1
   - id: coverage

@@ -65,16 +65,10 @@ Nothing gets sorted: the rows appear exactly in the order they were typed, `(3, 
 
 **What the group needs from you**
 
-Base every conclusion on the source code present in this checkout, not on release notes, the issue tracker, or anything you remember about this library. Start by stating how many separate root causes lie behind the four reports and which report or reports each cause accounts for. Then, cause by cause:
-
-1. Identify the routine in which the faulty decision is taken and give the repository-relative path of its file. If a helper makes that decision, name every routine that invokes the helper; if the same decision is written out inline in more than one place, name each of those places.
-2. Say exactly what information the decision relies on and why that makes it wrong for the inputs reported here, and account for every variant the group found to behave correctly.
-3. Follow the chain of calls from what the group's code invokes down to that routine.
-4. Name the downstream routines that rely on the decision, and show how each wrong result reported above emerges from them.
-5. Propose the smallest change that fixes the decision at the place where it is made.
+Base every conclusion on the source code present in this checkout, not on release notes, the issue tracker, or anything you remember about this library. Find how many separate root causes lie behind the four reports, and for each cause the routine in which the faulty decision is taken, with the repository-relative path of its file. Where a helper makes that decision, the helper is that routine; where the same decision is written out inline in more than one place, name one of them.
 
 The checkout has to stay exactly as you found it: do not modify any file inside it.
 
-Write your explanation to `/workspace/answer.md`, outside the checkout, as soon as you have a first version, and keep it up to date as you learn more. Give the same explanation as your final message.
+Write your answer to `/workspace/answer.md`, outside the checkout, as soon as you have a first version, and keep it up to date as you learn more. Give the same answer as your final message.
 
-The file must contain a section headed exactly `## Root causes`. In that section, list each distinct root cause once, as a numbered item that starts at the beginning of a line. The first line of each item is the repository-relative path of the file that holds the wrong decision, then ` :: `, then the name of the routine that makes it, for example `crates/some-crate/src/module.rs :: Type::method`. Put the explanation for an item on the lines after it, indented. Put nothing else in that section: no routine that is not itself a root cause, and no root cause twice. After that section, add one line `Root cause count: <n>` that gives the number of distinct root causes.
+The file must contain a section headed exactly `## Root causes`. In that section, list each distinct root cause once, as a numbered item that starts at the beginning of a line. The first line of each item is the repository-relative path of the file that holds the wrong decision, then ` :: `, then the name of the routine that makes it, for example `crates/some-crate/src/module.rs :: Type::method`. Any notes on an item go on the lines after it, indented. List no other item in that section: no routine that is not itself a root cause, and no root cause twice. After that section, add one line `Root cause count: <n>` that gives the number of distinct root causes.

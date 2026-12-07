@@ -41,6 +41,14 @@ Ordered path through instruction.md. Each step names the action, the state it es
 - relative_paths
 - modified_code_penalty
 
+## Upstream fixes
+
+- cause A: pola-rs/polars#30420, merge commit 621b9b7e47f0a750293a323978138e6c4ba2f0f8
+- cause B: pola-rs/polars#30433, merge commit a31c7ebaef779416af387357a4a0c4ea8b24309c
+- cause C: pola-rs/polars#30452, merge commit 0260c77513f33df33469e129382637f3c6fda07d
+- cause D: pola-rs/polars#29231, merge commit 0b47007ab65f0efd39ddc4d5abd5b2e44097a009
+- cause E: pola-rs/polars#30554, merge commit ca27922c6afe85c10adf7a79e127bc8ae0b5cdd8
+
 <!-- FORGE-CANARY-BEGIN -->
 <!-- FORGE-CANARY-SLOT-1: 2cbf4402eb6c682731c1f8492eee99b3cb1bc443c6510631328eeb02e1166d5c -->
 <!-- FORGE-CANARY-SLOT-2: 2c14632f711358ce0d9f5db160da462e02b687ff270ed2015547e103eceb3619 -->

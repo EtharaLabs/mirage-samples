@@ -57,16 +57,10 @@ matched = lhs.sort("k").join(rhs, on="k")
 
 `matched` contains a single row, the one for key `2.0`: the row whose key is NaN is paired with nothing, and with `how="left"` that row is kept but its `rid` is missing. The team expects NaN to pair with NaN, and that is what happens when `lhs` is not sorted first: both rows come back. With `lhs` sorted, the result is also as expected when the keys are integers, when either key column contains a missing value, and when `rhs` has more rows than `lhs`.
 
-Rely on the source in this checkout alone; do not go by release notes, the issue tracker, or what you remember of the library. State the number of distinct root causes and, for each one, the pipeline or pipelines it accounts for. Then, for every root cause:
-
-- give the routine in which the wrong decision is taken, with its file path relative to the repository root; if a helper takes the decision, list every routine that calls that helper, and if the decision is written out inline in more than one routine, name each of those routines;
-- explain exactly what the decision rests on and why that is wrong for the inputs reported here, including why each variant the team found harmless comes out right;
-- trace how the call the team makes reaches that routine;
-- name the routines further downstream that rely on the decision, and show how each wrong answer reported above arises in them;
-- propose the smallest change that repairs it, made at the place where the decision is taken.
+Rely on the source in this checkout alone; do not go by release notes, the issue tracker, or what you remember of the library. Find the number of distinct root causes behind the five pipelines, and for each root cause the routine in which the wrong decision is taken, with the repository-relative path of its file. Where a helper takes the decision, the helper is that routine; where the same decision is written out inline in more than one routine, name one of them.
 
 Do not modify any file in the repository; leave it exactly as you found it.
 
-Write your explanation to `/workspace/answer.md`, outside the checkout, as soon as you have a first version, and keep it up to date as you learn more. Give the same explanation as your final message.
+Write your answer to `/workspace/answer.md`, outside the checkout, as soon as you have a first version, and keep it up to date as you learn more. Give the same answer as your final message.
 
-The file must contain a section headed exactly `## Root causes`. In that section, list each distinct root cause once, as a numbered item that starts at the beginning of a line. The first line of each item is the repository-relative path of the file that holds the wrong decision, then ` :: `, then the name of the routine that makes it, for example `crates/some-crate/src/module.rs :: Type::method`. Put the explanation for an item on the lines after it, indented. Put nothing else in that section: no routine that is not itself a root cause, and no root cause twice. After that section, add one line `Root cause count: <n>` that gives the number of distinct root causes.
+The file must contain a section headed exactly `## Root causes`. In that section, list each distinct root cause once, as a numbered item that starts at the beginning of a line. The first line of each item is the repository-relative path of the file that holds the wrong decision, then ` :: `, then the name of the routine that makes it, for example `crates/some-crate/src/module.rs :: Type::method`. Any notes on an item go on the lines after it, indented. List no other item in that section: no routine that is not itself a root cause, and no root cause twice. After that section, add one line `Root cause count: <n>` that gives the number of distinct root causes.

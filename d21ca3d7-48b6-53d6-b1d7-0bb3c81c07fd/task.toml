@@ -11,7 +11,7 @@ artifacts = [
 [task]
 name = "mirage/pandas-silent-results-cluster-r2"
 version = "2.0.0"
-description = "Read-only issue localization in pandas at a commit where 4 independent defects make the reported operations return quietly wrong results; name how many root causes there are, the deciding routine and file of each, and why each harmless variant behaves."
+description = "Read-only issue localization in pandas at a commit where 4 independent defects make the reported operations return quietly wrong results; name how many root causes there are and the deciding routine and file of each."
 authors = [{ name = "krishnansh.vyas", email = "krishnansh.vyas@ethara.ai" }]
 keywords = ["python", "cython", "issue_localization", "pandas", "multiindex", "groupby", "copy-on-write", "multi-cause", "read-only"]
 
@@ -66,7 +66,7 @@ upstream_benchmark = "pandas PRs #70963 (b2c790724d99), #71031 (b21d122365e9), #
 license = "BSD-3-Clause"
 modifications = [
     "checkout pinned at 03e5d938adbd, the sole parent of ee4989f150f8 (PR #71033) and a main-branch commit from before all four fixes, so all four defects are live",
-    "comments and docstrings stripped from the sources, test files removed, and version history replaced by one root commit with a synthetic identity at the base commit time",
+    "comments and docstrings stripped from the sources, test code removed while the data fixtures under the test directories remain, and version history replaced by one root commit with a synthetic identity at the base commit time",
 ]
 
 [upstream_provenance.source]

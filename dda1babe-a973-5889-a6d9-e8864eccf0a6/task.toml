@@ -11,7 +11,7 @@ artifacts = [
 [task]
 name = "mirage/polars-silent-values-cluster-r2"
 version = "2.0.0"
-description = "Read-only issue localization in polars at a commit where 5 independent defects make the reported operations return quietly wrong results; name how many root causes there are, the deciding routine and file of each, and why each harmless variant behaves."
+description = "Read-only issue localization in polars at a commit where 5 independent defects make the reported operations return quietly wrong results; name how many root causes there are and the deciding routine and file of each."
 authors = [{ name = "krishnansh.vyas", email = "krishnansh.vyas@ethara.ai" }]
 keywords = ["rust", "python", "issue_localization", "polars", "dtypes", "casting", "joins", "multi-cause", "read-only"]
 
@@ -66,7 +66,7 @@ upstream_benchmark = "polars PRs #30420 (621b9b7e47f0), #30433 (a31c7ebaef77), #
 license = "MIT"
 modifications = [
     "checkout pinned at 5eaa75417658, the sole parent of cc12c943627d (PR #30310), a main-branch commit from before all five fixes, so all five defects are live",
-    "comments and docstrings stripped from the sources, test files removed, and version history replaced by one root commit with a synthetic identity at the base commit time",
+    "comments and docstrings stripped from the sources, test code removed while the data fixtures under the test directories remain, and version history replaced by one root commit with a synthetic identity at the base commit time",
 ]
 
 [upstream_provenance.source]

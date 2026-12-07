@@ -8,6 +8,10 @@ import rewardkit as rk
 from rewardkit import criterion
 
 DATA = json.loads((Path(__file__).resolve().parent / "sites.json").read_text(encoding="utf-8"))
+IDS = [row["id"] for row in DATA["criteria"]]
+assert len(IDS) == len(set(IDS)) and all(
+    f"cause_{cause['id']}" in IDS for cause in DATA["root_causes"]
+), "tests/sites.json must name every root cause criterion exactly once"
 ANSWER = Path("/workspace/answer.md")
 ENTRY = re.compile(r"^(\d+)[.)][ \t]+(.*)$")
 COUNT = re.compile(r"^[ \t]*root cause count:[ \t]*(\d+)[ \t]*$", re.IGNORECASE | re.MULTILINE)
@@ -94,7 +98,7 @@ def _score():
             if cause["id"] not in credited and _hit(entry, cause["sites"]):
                 credited.append(cause["id"])
                 break
-    penalty += max(0, len(entries) - (total + 1))
+    penalty += max(0, len(entries) - total)
     kept = [cause["id"] for cause in causes if cause["id"] in credited]
     kept = kept[: max(0, len(kept) - penalty)]
     share = len(kept) / total

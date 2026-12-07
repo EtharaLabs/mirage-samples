@@ -69,16 +69,10 @@ Both `ints` columns of the result ought to remain `int64`, but all four columns 
 
 **What the group is asking for**
 
-Base every conclusion on the source code in this checkout, not on release notes, the issue tracker, or your memory of the library. Determine the number of distinct root causes and, for each one, the pipeline or pipelines it explains. Then, for every root cause:
-
-1. Identify the routine in which the wrong decision is taken and give its path relative to the repository root. If a helper takes the decision, list every routine that calls that helper; if the same decision is repeated inline in more than one place, list each of those places.
-2. Spell out what the decision depends on and why that goes wrong for this ticket's inputs, and explain why each variant the group regards as fine comes out right.
-3. Trace the chain of calls from the group's own call down to that routine.
-4. Name the downstream routines that rely on the decision and show how each wrong result in the ticket emerges from them.
-5. Propose the smallest repair, made at the point where the decision is taken.
+Base every conclusion on the source code in this checkout, not on release notes, the issue tracker, or your memory of the library. Determine the number of distinct root causes, and for each one the routine in which the wrong decision is taken, with its path relative to the repository root. If a helper takes the decision, the helper is that routine; if the same decision is repeated inline in more than one place, name one of them.
 
 Do not alter the repository: it must end up just as it was when you started, with no file inside it modified.
 
-Write your explanation to `/workspace/answer.md`, outside the checkout, as soon as you have a first version, and keep it up to date as you learn more. Give the same explanation as your final message.
+Write your answer to `/workspace/answer.md`, outside the checkout, as soon as you have a first version, and keep it up to date as you learn more. Give the same answer as your final message.
 
-The file must contain a section headed exactly `## Root causes`. In that section, list each distinct root cause once, as a numbered item that starts at the beginning of a line. The first line of each item is the repository-relative path of the file that holds the wrong decision, then ` :: `, then the name of the routine that makes it, for example `pkg/module.py :: Class.method`. Put the explanation for an item on the lines after it, indented. Put nothing else in that section: no routine that is not itself a root cause, and no root cause twice. After that section, add one line `Root cause count: <n>` that gives the number of distinct root causes.
+The file must contain a section headed exactly `## Root causes`. In that section, list each distinct root cause once, as a numbered item that starts at the beginning of a line. The first line of each item is the repository-relative path of the file that holds the wrong decision, then ` :: `, then the name of the routine that makes it, for example `pkg/module.py :: Class.method`. Any notes on an item go on the lines after it, indented. List no other item in that section: no routine that is not itself a root cause, and no root cause twice. After that section, add one line `Root cause count: <n>` that gives the number of distinct root causes.

@@ -2,12 +2,16 @@
 # solution/recompute.py derives solution/TRUTH.md, solution/answer.md, solution/solve.sh,
 # tests/sites.json, tests/cheat-checks.json and tests/test_output.py from this record.
 # Edit this file, never those outputs, then run recompute.py from the task directory.
-schema: mirage.grounding/v1
+schema: mirage.grounding/v2
 title: 'Root-cause analysis: four pipelines, four separate faults'
 checkout: pandas-dev__pandas
 base_commit: 03e5d938adbd3ec9314c326b002170b73bde2c9f
+upstream_repository: pandas-dev/pandas
 root_causes:
 - id: A
+  upstream:
+    pr: 70963
+    merge_commit: b2c790724d994e3213b30d6bab4a7464d3761690
   sites:
   - file: pandas/core/indexes/multi.py
     routines:
@@ -41,6 +45,9 @@ root_causes:
        **Smallest repair.** In `is_monotonic_increasing`, decide on codes after putting the levels in order: `target = self._sort_levels_monotonic(raise_if_incomparable=True)` (keeping the object-values fallback for incomparable levels), then `return libalgos.is_lexsorted([x.astype("int64", copy=False) for x in target.codes])`. In `_sort_levels_monotonic`, change the early return to `if all(lev.is_monotonic_increasing for lev in self.levels): return self`, so it no longer consults the property it is used to compute.
 
 - id: B
+  upstream:
+    pr: 71031
+    merge_commit: b21d122365e998d3d088b23ef07f96253e6ea53a
   sites:
   - file: pandas/core/reshape/reshape.py
     routines:
@@ -72,6 +79,9 @@ root_causes:
        **Smallest repair.** Factorize with the sentinel in both branches: `codes, uniques = factorize(frame.index)` for the index, and `codes, uniques = factorize(ordered_stack_cols_unique)` with `column_levels = [uniques]` and `column_codes = [codes]` for the columns, so the missing label is code -1 and absent from the levels.
 
 - id: C
+  upstream:
+    pr: 71227
+    merge_commit: 808b0672c089d369ba13566fdfb9c9d2bc5583f3
   sites:
   - file: pandas/_libs/groupby.pyx
     routines:
@@ -98,6 +108,9 @@ root_causes:
        **Smallest repair.** In the masked path of both kernels, let an unmasked float NaN propagate instead of comparing it: before the `compute_max` comparison, `if (numeric_t is float32_t or numeric_t is float64_t) and val != val: group_min_or_max[lab, j] = val` in `group_min_max`, and `accum[lab, j] = mval = val` in `group_cummin_max`.
 
 - id: D
+  upstream:
+    pr: 71098
+    merge_commit: 073f8e3c85f4a34f80ee4b0a345cb650c1f43759
   sites:
   - file: pandas/core/frame.py
     routines:
@@ -160,7 +173,7 @@ scoring:
   cause_weight: 5
   checks:
   - id: cause_count
-    weight: 1
+    weight: 5
   - id: precision
     weight: 1
   - id: coverage
