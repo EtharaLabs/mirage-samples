@@ -151,12 +151,6 @@
           "routines": [
             "TypeCoercionRule::optimize_expr"
           ]
-        },
-        {
-          "file": "crates/polars-plan/src/dsl/file_scan/mod.rs",
-          "routines": [
-            "CastColumnsPolicy::should_cast_column"
-          ]
         }
       ]
     },

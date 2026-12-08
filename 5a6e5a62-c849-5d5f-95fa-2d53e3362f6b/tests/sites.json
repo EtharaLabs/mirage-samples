@@ -162,13 +162,6 @@
           "routines": [
             "join"
           ]
-        },
-        {
-          "file": "crates/polars-ops/src/frame/join/hash_join/sort_merge.rs",
-          "routines": [
-            "_sort_or_hash_inner",
-            "sort_or_hash_left"
-          ]
         }
       ]
     }

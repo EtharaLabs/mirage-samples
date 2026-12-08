@@ -181,10 +181,10 @@ root_causes:
   - file: crates/polars-arrow/src/legacy/kernels/sorted_join/left.rs
     routines:
     - join
-  - file: crates/polars-ops/src/frame/join/hash_join/sort_merge.rs
-    routines:
-    - _sort_or_hash_inner
-    - sort_or_hash_left
+  site_review:
+  - site: 'crates/polars-ops/src/frame/join/hash_join/sort_merge.rs :: _sort_or_hash_inner, sort_or_hash_left'
+    decision: removed
+    evidence: 'pola-rs/polars#30434 (e1849960acc0373b99528c79a3a074e03795532e) changes only the two sorted_join kernels, replacing the IEEE comparisons with tot_lt, tot_eq and tot_gt, and leaves both dispatchers unchanged. Its regression test test_join_sorted_fast_paths_nan_30076 joins a sorted float key with NaN through the same sorted-merge path the dispatchers select and expects NaN to match. Routing float keys to the merge kernel is therefore correct before and after the fix, so the dispatchers do not take the wrong decision.'
   explanation: |2+
 
        **Where the decision is made.** In the sorted-merge kernels: `join` in `crates/polars-arrow/src/legacy/kernels/sorted_join/inner.rs` for the inner join, and its twin `join` in `crates/polars-arrow/src/legacy/kernels/sorted_join/left.rs` for the left join. Both are generic over `T: PartialOrd + Copy + Debug` and walk the two sorted key slices comparing with IEEE operators: `partition_point(|v| v < &first_right)` to find where to start, `val_l == val_r` to match, and `val_r > val_l` to decide which side advances. Their dispatchers in `crates/polars-ops/src/frame/join/hash_join/sort_merge.rs`, `_sort_or_hash_inner` and `sort_or_hash_left`, send float keys to these kernels.

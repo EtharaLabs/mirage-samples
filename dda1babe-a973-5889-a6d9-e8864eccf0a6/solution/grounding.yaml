@@ -102,14 +102,15 @@ root_causes:
   - file: crates/polars-plan/src/plans/conversion/type_coercion/mod.rs
     routines:
     - TypeCoercionRule::optimize_expr
-  - file: crates/polars-plan/src/dsl/file_scan/mod.rs
-    routines:
-    - CastColumnsPolicy::should_cast_column
+  site_review:
+  - site: 'crates/polars-plan/src/dsl/file_scan/mod.rs :: CastColumnsPolicy::should_cast_column'
+    decision: removed
+    evidence: 'pola-rs/polars#29231 (0b47007ab65f0efd39ddc4d5abd5b2e44097a009) changes one line, extra_struct_fields from ExtraColumnsPolicy::Ignore to ExtraColumnsPolicy::Raise in the CastColumnsPolicy that TypeCoercionRule::optimize_expr builds, and leaves should_cast_column unchanged. Its root-cause section says should_cast_column never reports a mismatch because of the lenient policy this pass constructs. The helper applies the policy it is handed faithfully, so the wrong decision is taken by the caller that chooses the policy.'
   explanation: |2+
 
        **Where the wrong decision is made.** The `AExpr::Cast` arm of `TypeCoercionRule::optimize_expr` in `crates/polars-plan/src/plans/conversion/type_coercion/mod.rs`. For a strict cast (`CastOptions::Strict`) on a node with inputs (`ctx.has_inputs`), it builds a `CastColumnsPolicy`, the policy scans use to reconcile file schemas, with `missing_struct_fields: MissingColumnsPolicy::Insert` and `extra_struct_fields: ExtraColumnsPolicy::Ignore`, and asks `should_cast_column("", cast_to, &cast_from)`. On `Ok(true)` it replaces the node with a cast whose options are `CastOptions::Overflowing` for two primitive numeric dtypes and `CastOptions::NonStrict` otherwise; on `Err` it keeps the strict cast.
 
-       **Co-deciding routine.** `CastColumnsPolicy::should_cast_column` in `crates/polars-plan/src/dsl/file_scan/mod.rs`, for two struct dtypes, walks the target fields: a target field the input lacks is accepted under `Insert` (`should_cast = true`), and an input field the target lacks is accepted under `Ignore` (`should_cast = true`). Any field mismatch therefore answers `Ok(true)` instead of an error, and the strict cast becomes non-strict.
+       **The policy check it consults.** `CastColumnsPolicy::should_cast_column` in `crates/polars-plan/src/dsl/file_scan/mod.rs`, for two struct dtypes, walks the target fields: a target field the input lacks is accepted under `Insert` (`should_cast = true`), and an input field the target lacks is accepted under `Ignore` (`should_cast = true`). Any field mismatch therefore answers `Ok(true)` instead of an error, and the strict cast becomes non-strict. The check applies the policy it is given faithfully; the lenient extra-field policy is the caller's choice, which is where the upstream fix changed it.
 
        **What it is based on and why that is wrong.** A schema-reconciliation policy is the wrong basis for judging a strict cast, and ignoring extra fields is what removes the error the strict cast should raise.
 

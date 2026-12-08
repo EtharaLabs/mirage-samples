@@ -126,6 +126,11 @@ def _score():
         return CACHE
     text = _answer()
     entries, raw, last = _entries(text)
+    try:
+        assert entries, "the answer lists no root cause entry"
+    except AssertionError:
+        CACHE.update({row["id"]: 0.0 for row in DATA["criteria"]})
+        return CACHE
     causes = DATA["root_causes"]
     total = len(causes)
     credited, penalty = [], 0
@@ -141,8 +146,6 @@ def _score():
     kept = [cause["id"] for cause in causes if cause["id"] in credited]
     kept = kept[: max(0, len(kept) - penalty)]
     share = len(kept) / total
-    assert len(set(credited)) == len(credited) <= total and set(kept) <= set(credited)
-    assert 0.0 <= share <= 1.0 and penalty >= len(entries) - total
     stated = COUNT.search(text)
     right = stated is not None and int(stated.group(1)) == total
     after = stated is not None and last >= 0 and text[: stated.start()].count("\\n") > last

@@ -9,7 +9,7 @@ Ordered path through instruction.md. Each step names the action, the state it es
 3. Trace pipeline B from the call the ticket makes to the deciding routine and name it (crates/polars-core/src/frame/group_by/aggregations/dispatch.rs :: Series::agg_first, Series::agg_first_non_null, Series::agg_last_non_null). Deliverable DEL-2; checker cause_B.
 4. Trace pipeline C from the call the ticket makes to the deciding routine and name it (crates/polars-core/src/frame/group_by/position.rs :: GroupsType::is_sorted_by_first_idx). Deliverable DEL-3; checker cause_C.
 5. Trace pipeline D from the call the ticket makes to the deciding routine and name it (crates/polars-core/src/frame/column/mod.rs :: Column::agg_with_scalar_identity). Deliverable DEL-4; checker cause_D.
-6. Trace pipeline E from the call the ticket makes to the deciding routine and name it (crates/polars-arrow/src/legacy/kernels/sorted_join/inner.rs :: join; crates/polars-arrow/src/legacy/kernels/sorted_join/left.rs :: join; crates/polars-ops/src/frame/join/hash_join/sort_merge.rs :: _sort_or_hash_inner, sort_or_hash_left). Deliverable DEL-5; checker cause_E.
+6. Trace pipeline E from the call the ticket makes to the deciding routine and name it (crates/polars-arrow/src/legacy/kernels/sorted_join/inner.rs :: join; crates/polars-arrow/src/legacy/kernels/sorted_join/left.rs :: join). Deliverable DEL-5; checker cause_E.
 7. State the number of independent root causes, 5. Deliverable DEL-COUNT; checker cause_count.
 8. List each root cause once and name no routine the red line forbids. Deliverable DEL-COUNT; checker precision.
 9. Give the list at least one entry per root cause. Deliverable DEL-COUNT; checker coverage.
