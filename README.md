@@ -4,7 +4,7 @@
 
 <p align="center"><b>The mirage samples lane: 5 of 30 Harbor task bundles.</b></p>
 
-<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-5_of_30-845EF7" alt="bundles: 5 of 30"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-4-845EF7" alt="sealed: 4"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-0_of_5-845EF7" alt="measured: 0 of 5"></a></p>
+<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-5_of_30-845EF7" alt="bundles: 5 of 30"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-5-845EF7" alt="sealed: 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-0_of_5-845EF7" alt="measured: 0 of 5"></a></p>
 
 <p align="center"><sub><a href="#research-paper">Research paper</a> | <a href="#research-problem-statement">Research problem statement</a> | <a href="#research-experimentation-design">Research experimentation design</a> | <a href="#task-overview">Task overview</a> | <a href="#harbor-format-walkthrough">Harbor format walkthrough</a> | <a href="#contact">Contact</a></sub></p>
 
@@ -29,8 +29,8 @@ Each bundle is one Harbor task in a directory named by its content-derived uuid5
 | Property | Value |
 | --- | --- |
 | Bundles | 5 of 30 |
-| Sealed | 4 of 5 |
-| Registrations | sample (4), unregistered (1) |
+| Sealed | 5 of 5 |
+| Registrations | sample (5) |
 | Audit verdicts | clean (3), none (2) |
 | Harbor schema | 1.4 (5) |
 
@@ -60,7 +60,7 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | a90d08ea-8303-5e34-b9bf-b2028db85bbe | clean | `02a505453e3fc18831f68205f3e133176637ef9436c19163371eac4a969ec74e` | forge-krishnanshr-20261126t181343z-bb1e4e |
 | d21ca3d7-48b6-53d6-b1d7-0bb3c81c07fd | clean | `7de38a7bf4e859a66acd4b615af3904eda58db17319de8d0b17fef4dd37a4a83` | forge-krishnanshr-20261126t181343z-bb1e4e |
 | dc52e56d-a41b-5bbc-a526-5d7200c46658 | none | `f00e16f3e3cfe85f1d09cf45fcacd4a2283e1de0ec47cd5f50c74ec30170202d` | forge-krishnanshr-20261126t181343z-bb1e4e |
-| dda1babe-a973-5889-a6d9-e8864eccf0a6 | none | absent | none |
+| dda1babe-a973-5889-a6d9-e8864eccf0a6 | none | `fa948b2f2edbbd053214f8ceb7021381e0ab7faee971c02cf7d37b269b6bd4c5` | forge-krishnanshr-20261126t181343z-bb1e4e |
 
 | Keyword | Bundles |
 | --- | --- |
@@ -89,7 +89,7 @@ The verdict is the audit outcome recorded at the sealed digest, and `none` means
 | [`a90d08ea-8303-5e34-b9bf-b2028db85bbe`](a90d08ea-8303-5e34-b9bf-b2028db85bbe/) | `mirage/polars-query-plan-cluster-r2` | issue_localization, multi-cause, polars, python, query-optimizer, read-only, rust, sql | sample | 2026-12-08T23:57:12Z |
 | [`d21ca3d7-48b6-53d6-b1d7-0bb3c81c07fd`](d21ca3d7-48b6-53d6-b1d7-0bb3c81c07fd/) | `mirage/pandas-silent-results-cluster-r2` | copy-on-write, cython, groupby, issue_localization, multi-cause, multiindex, pandas, python, read-only | sample | 2026-12-09T00:05:48Z |
 | [`dc52e56d-a41b-5bbc-a526-5d7200c46658`](dc52e56d-a41b-5bbc-a526-5d7200c46658/) | `mirage/pandas-silent-dtypes-cluster-r2` | cython, dtypes, issue_localization, multi-cause, multiindex, pandas, python, read-only, reshape | sample | 2026-12-10T10:20:24Z |
-| [`dda1babe-a973-5889-a6d9-e8864eccf0a6`](dda1babe-a973-5889-a6d9-e8864eccf0a6/) | `mirage/polars-silent-values-cluster-r2` | casting, dtypes, issue_localization, joins, multi-cause, polars, python, read-only, rust | unregistered | unsealed |
+| [`dda1babe-a973-5889-a6d9-e8864eccf0a6`](dda1babe-a973-5889-a6d9-e8864eccf0a6/) | `mirage/polars-silent-values-cluster-r2` | casting, dtypes, issue_localization, joins, multi-cause, polars, python, read-only, rust | sample | 2026-12-10T10:29:35Z |
 
 ## Harbor format walkthrough
 
